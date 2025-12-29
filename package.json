@@ -1,0 +1,76 @@
+{
+  "name": "agentic-code-companion-tool",
+  "displayName": "Agentic Code Companion Tool",
+  "description": "VS Code tool for versioned state, changelogs, flow view, and mode switching — like a lightweight Windsurf layer.",
+  "version": "1.0.0",
+  "publisher": "you",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./out/extension.js",
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:acc.toggleChatMode",
+    "onCommand:acc.openChat",
+    "onCommand:acc.showFlow",
+    "onCommand:acc.exportState",
+    "onCommand:acc.importState",
+    "onCommand:acc.bumpVersion",
+    "onCommand:acc.generateChangelog",
+    "onCommand:acc.bundleZip",
+    "onCommand:acc.setMode"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "acc.toggleChatMode", "title": "ACC: Toggle Chat Mode (Code/Chat)" },      
+      { "command": "acc.openChat", "title": "ACC: Open Chat" },
+      { "command": "acc.showFlow", "title": "ACC: Show Flow" },
+      { "command": "acc.exportState", "title": "ACC: Export State (Markdown/JSON)" },
+      { "command": "acc.importState", "title": "ACC: Import State (Markdown/JSON)" },
+      { "command": "acc.bumpVersion", "title": "ACC: Bump Version (Semantic)" },
+      { "command": "acc.generateChangelog", "title": "ACC: Generate Changelog" },
+      { "command": "acc.bundleZip", "title": "ACC: Bundle State (ZIP + manifest)" },
+      { "command": "acc.setMode", "title": "ACC: Set Mode (Balanced/Terse/etc.)" }
+    ],
+    "configuration": {
+      "title": "Agentic Code Companion",
+      "properties": {
+        "acc.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key used by ACC Chat to generate code.",
+          "markdownDescription": "OpenAI API key used by **ACC Chat** to generate code."
+        },
+        "acc.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "enum": ["gpt-4o-mini","gpt-4o","gpt-4.1-mini"],
+          "description": "Model to use for code generation."
+        },
+        "acc.codegen.outputDir": {
+          "type": "string",
+          "default": "generated",
+          "description": "Directory (relative to workspace root) where ACC writes generated files."
+        },
+        "acc.chat.mode": {
+          "type": "string",
+          "enum": ["code","general"],
+          "default": "code",
+          "description": "Chat behavior: 'code' writes files; 'general' replies only."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "echo \"(add eslint if desired)\""
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  }
+}

@@ -1,0 +1,14 @@
+:root {
+  --fg: var(--vscode-editor-foreground);
+  --bg: var(--vscode-editor-background);
+  --accent: #4cc2ff;
+}
+body {
+  margin: 0; padding: 16px; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--fg); background: var(--bg);
+}
+h1 { font-size: 16px; margin: 0 0 8px; }
+.section { border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 8px; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(76,194,255,0.15); color: #9ad9ff; font-size: 11px; }
+ul { margin: 6px 0 0 16px; }
